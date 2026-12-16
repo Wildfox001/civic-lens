@@ -1,0 +1,12 @@
+civic_agency_id	civic_agency_title	civic_agency_full_name	total_complaints	resolved_complaints	rejected_complaints	open_backlog	resolution_rate_pct
+0	Unassigned	Unassigned	616	28	0	588	4.55
+1	BESCOM	Bangalore Electricity Supply Company	241	13	0	228	5.39
+2	BWSSB	Bangalore Water Supply And Sewerage Board	659	44	0	613	6.68
+4	BCP	Bangalore City Police	146	7	0	139	4.79
+5	BTP	Bangalore Traffic Police	970	190	217	451	19.59
+6	BDA	Bangalore Development Authority	4	0	0	4	0.00
+7	KSPCB	Karnataka State Pollution Control Board	437	11	0	424	2.52
+8	BMTC	Bangalore Metropolitan Transport Corporation	37	0	0	37	0.00
+10	BBMP	Bruhat Bengaluru Mahanagara Palike	12914	4635	3	6629	35.89
+11	KSFES	Karnataka State Fire and Emergency Services	10	0	0	10	0.00
+15	KSRTC	Karnataka State Road Transport Corporation	4	0	0	4	0.00

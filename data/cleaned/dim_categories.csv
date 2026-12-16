@@ -1,0 +1,42 @@
+category_id,category_title
+1,Certificates
+2,Crime and Safety
+4,Electricity and Power Supply
+5,Fire Safety
+6,Garbage and Unsanitary Practices
+7,Lakes
+9,Others
+11,Pollution
+15,"Mobility - Roads, Footpaths and Infrastructure"
+18,Storm Water Drains
+19,Animal Husbandry
+21,Traffic and Road Safety
+22,Parks & Recreation
+23,Water Supply and Services
+168,Public Transport - BMTC
+172,Public Transport - KSRTC
+202,"Mobility - Roads, Public transport"
+203,Water Supply
+205,Sanitation
+207,Electricity & Power
+209,Safety and Crime
+270,Roads and Footpaths
+271,Public transport (BMTC and Metro)
+273,Power supply
+382,Community Infrastructure and Services
+454,Public Toilets
+464,Playgrounds
+470,Streetlights
+472,Sewerage Systems
+473,Trees and Saplings
+478,Pension
+489,Ration Card
+497,EMP Grievance Redressal
+543,Covid 19
+562,Fire Pollution
+564,PWD
+565,Solid Waste Management
+637,Waste Management
+640,Parks & Garden
+641,"Proibition & Sale of Tobacco products, Plastic carry bags"
+708,Yellow Spot

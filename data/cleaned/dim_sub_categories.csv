@@ -1,0 +1,211 @@
+sub_category_id,sub_category_title,category_id
+3,Maintenance/Renovation Of Heritage Sites,382
+24,Birth Or Death Certificate,1
+27,Eve Teasing/Public Nuisance,2
+32,Removal Of Illegal Posters And Hoardings,15
+33,Regular Supply Of Electricity,4
+34,Fire Pump is on OFF Mode,5
+42,Others,9
+44,Air Pollution,11
+45,Land Pollution,11
+46,Noise Pollution,11
+47,Water Pollution,11
+50,Khata Certificate,1
+53,Stop Unauthorised Construction,382
+56,Flooding/Waterlogging Of Roads And Footpaths,15
+58,Management Of Hawkers and Vendors,15
+60,Maintenance/Repair Of Bus Shelter,168
+61,Construction of new footpaths,15
+62,Maintenance/Repair Of Streetlights,470
+63,Maintenance And Repair Of Manholes,472
+64,Construction Of New Bus Shelter,168
+66,Fixing/Reparing Potholes,15
+67,Tarring Or Asphalting Of Existing Road,15
+72,Maintenance And Repair Of Sewage Lines,472
+73,Maintenance And Repair Of Storm Water Drains,18
+75,Controlling Of Stray Cattle Or Maintenance Of Cattle Pound,19
+76,Removal Of Dead Animals,19
+77,Stray Dog Sterilisation/Animal Birth Control (ABC),19
+78,Fogging (Mosquito Menace) Or Pest Control,6
+82,Autorickshaws Meter Issues,21
+84,Traffic Jams/Congestion Or Bottlenecks,21
+85,Maintenance Of existing Parks,22
+87,Prevent Unauthorized Tree Cutting,473
+88,Stop Water Leakage,23
+90,Fire Exit Blocked,5
+148,Property Tax,1
+149,Certificates - Other,1
+155,Clearance Of Garbage Dump Or Black Spot,6
+156,Construction Of New Public Toilet,454
+157,Cleaning Of Public Toilet,454
+159,Maintenance Of Lake Surrounding,7
+160,Removal of Encroachment In Lakes,7
+162,Government Land/Property Encroachment,382
+165,Installation Of New Streetlights,470
+167,Pollution - Others,11
+169,Provide New Bus Routes,168
+170,Issue With Bus Driver Or Conductor,168
+173,KSRTC - Driver or Conductor,172
+174,KSRTC - Need new Bus Route,172
+175,KSRTC - Others,172
+180,Defacement Of Trees,473
+182,Regular Water Supply,23
+188,No Parking,21
+189,One Way/No Entry,21
+190,Parking On Footpath,21
+191,Riding On Footpath,21
+192,Riding Without A Helmet,21
+193,Defective/Fancy Number Plate,21
+194,Not wearing seat belt,21
+195,Stopped on Zebra Cross,21
+196,Taking a U-turn where U-turn is prohibited,21
+197,Triple Riding,21
+198,Using Mobile Phone,21
+199,Violating lane discipline,21
+200,Wrong Parking,21
+201,Using black film-other materials,21
+215,Construction of flyovers/ underpass,202
+217,Installation of traffic lights,202
+224,Construction of skywalks,202
+225,Introduction of new bus routes,202
+231,Reduce water leakage and wastage,203
+232,Regular supply of water,203
+238,Construction of storm water drains,205
+239,Repair  of broken storm water drains,205
+240,Desilting of Storm water Drains,205
+241,Construction of sewage lines,205
+242,Maintanence of sewage lines,205
+246,Repair of transformers/ electric poles,207
+247,Ensure efficient and uninterrupted power supply,207
+256,Increase police beat patrolling,209
+257,Introduce neighbourhood policing,209
+276,Increase public taps and borewells-water pumps,203
+279,Maintain regular water supply,203
+289,Build new footpaths and repair broken footpaths,270
+293,Better quality and maintenance of buses,271
+294,Build new bus stands or shelters,271
+296,Build or improve metro rail network,271
+303,Provide 24 hour power supply,273
+305,Better maintenance of transformers,273
+311,Sewarage Or Storm Water Overflow,472
+312,Fire safety - Others,5
+339,Build Garbage/Waste Composting Units,6
+340,Build Dry Waste Collection Centre,6
+341,Desilting/Remove Blockage In Lakes,7
+343,Construction Of Roadside Drains,15
+344,Desilting Existing Roadside Drains,15
+347,Need Lane Markings/Street Name/Road Signages,15
+349,Need Covering Slabs For Roadside Drains,15
+352,Tarring Or Asphalting Of Mud/Kutcha/Unpaved Road,15
+353,Beautification/Maintenance Of Medians Or Circles,15
+354,Construction Of Skywalk/Flyover/Underpass,15
+355,Maintenance Of Trees/Saplings,473
+356,Plant Saplings/Trees in your locality,473
+357,Construction Of New Playground,464
+358,Construction Of New Parks,22
+359,Construction Of Stadiums,382
+361,Maintenance Of Existing Playground,464
+363,Maintenance Of Existing Swimming Pools,382
+365,Sidewall And Fencing For Storm Water Drains,18
+368,Installation Of Surveillance Cameras,15
+369,Relocation Of Transformers/Electric Poles,4
+370,Repair Of Transformers/Electric Poles,4
+372,Increase Frequency Of Bus Services,168
+374,Installation Of Traffic or Pedestrain Lights,21
+375,Repair of  mast light at a busy road (main road) junction,21
+377,Maintenance/Repair Of Traffic or Pedestrain Lights,21
+378,Provision for a New Water Pipeline,23
+380,Construction of Sewage Lines,472
+381,Maintenance Of Sewage Treatment Plant,472
+385,Construction Of Shopping And Commercial Complexes,382
+388,Construction Of Crematoriums And Burial ground,382
+390,Construction Of Educational Institutions And Libraries,382
+393,Construction Of Markets,382
+394,Fencing Of BBMP/Government Land,382
+395,Construction Of Residential Quarters,382
+399,Maintenance Of Shopping And Commercial Complexes,382
+401,Maintenance Of Existing Council Buildings,382
+402,Maintenance Of Crematoriums And Burial ground,382
+404,Maintenance Of Educational Institutions And Libraries,382
+410,Maintenance Of Existing Ward & Zonal Offices,382
+413,Provision For Parking,15
+415,Desilting/Remove Blockage of Storm Water Drains,18
+419,Repair of pedestrian lights,21
+420,Maintenance Of Existing Water Pipeline,23
+422,Repair Of Existing Footpaths,15
+424,Increase Number Of Beat Patrols,2
+425,Two Wheeler Wheeling,2
+426,Shops/Establishments Being Open in Late Hours,2
+427,Playing Of Loudspeakers Without Permisson,2
+428,Installation Of New transformers/Electric Poles,4
+429,Installation Of Traffic Surveillance Camera,21
+430,Installation Of Traffic Sign Boards,21
+431,Maintenance Of Existing Water Tank,23
+433,Clearing Of Roadside Dustbin,6
+434,Rabies Vaccination,19
+435,Maintenance Of City Meat Production And Processing Centre,19
+436,Controlling Of Stray Pigs,19
+437,Sidewalls And Fencing For Lake,7
+440,Installation Of Drinking Water ATMs,23
+442,Collection Of Door-to-door Garbage,6
+443,Implementation Of Waste Segregation/Garbage,6
+444,Garbage Dumping In Vacant Lot/Land,6
+445,Stop/Prevent Burning Of Garbage,6
+446,Maintenance Of Dry Waste Collection Centre,6
+447,Regular Sweeping Of Streets,6
+449,Maintenance Of Surveillance Cameras,15
+450,Dangling Or Hanging Of OFCs/Cables/Wires,15
+451,Need Roadside Rainwater Harvesting System,15
+452,Repair Of Roadside Rainwater Harvesting System,15
+453,Repair of Bridge and Culverts,15
+456,Construction Of New Public Toilet In Playground,464
+458,Installation Of Lights In Playground,464
+459,Maintenance Of Lights In Playground,464
+463,Maintenance/Repair Of Toilet Fixtures,454
+465,Plant New Tree Saplings In Parks,22
+466,Construction Of New Public Toilet In Parks,22
+467,Maintenance Of Existing Public Toilet In Parks,22
+468,Installation Of Lights In Parks,22
+469,Maintenance Of Lights In Parks,22
+471,Installation/Maintenance Of Streetlight Timer,470
+474,Removal Of Roadside Debris (Construction Material),15
+475,Jumping Traffic Signal,21
+476,Pillion Rider Not Wearing Helmet,21
+477,Stunt Riding,21
+488,Others,478
+496,Ration Card - Others,489
+498,Gradation List,497
+505,Illegal Connection,23
+506,Illegal Pump,23
+511,Dog,19
+512,Tree Guards required,473
+513,Remove Unwanted Tree Guards,473
+524,Improper Disposal Of Feacal Waste Or  Septage,6
+525,Urination In Public Or Open Defecation,454
+528,Cleaning Of Septic Tank Of Public Toilets,454
+535,Water Meter,23
+537,Dustbins not cleared,6
+538,Garbage Dump,6
+540,Wet Waste Vehicle Not Arrived,6
+541,Sweeping Not Done,6
+542,Open Manholes Or Drains,6
+544,Request for Fogging/Sanitation during Covid-19,543
+545,Violation of Quarantine during Covid-19,543
+546,Violation of Lockdown during Covid-19,543
+588,Burning of garbage in open space,562
+594,Repair of Potholes on Roads,564
+597,Cleaning Of Drain,565
+609,Garbage vehicle not arrived,565
+610,Garbage dump,565
+613,Debris removal or construction material,565
+652,Cleaning of litter bins,637
+678,Cleanliness of public Garden,640
+681,Spitting,641
+709,Report A Public Urination or Yellow Spot,708
+710,Report A Dirty or Unusable Public Toilet,708
+711,Report A Dirty or Unusable Mobile Public Toilet,708
+712,Report A Broken Footpath,708
+713,Report Garbage or Debris on Footpath,708
+714,Require A New Footpath,708
+715,Require A New Public Toilet,708
+723,Encroachment of cycle lane,21

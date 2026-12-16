@@ -1,0 +1,42 @@
+category_id	category_title	total_complaints	resolution_rate_pct	avg_comment_count
+382	Community Infrastructure and Services	133	10.53	0.77
+9	Others	344	4.94	0.24
+1	Certificates	53	47.17	1.28
+15	Mobility - Roads, Footpaths and Infrastructure	5070	31.14	1.48
+23	Water Supply and Services	320	3.44	0.26
+6	Garbage and Unsanitary Practices	3933	49.83	1.84
+470	Streetlights	1498	44.53	1.58
+472	Sewerage Systems	301	9.30	0.35
+473	Trees and Saplings	104	30.77	1.07
+19	Animal Husbandry	860	31.86	1.49
+21	Traffic and Road Safety	984	19.31	0.64
+168	Public Transport - BMTC	35	14.29	0.49
+2	Crime and Safety	143	4.90	0.24
+4	Electricity and Power Supply	228	4.82	0.24
+11	Pollution	437	2.52	0.24
+18	Storm Water Drains	138	25.36	0.94
+7	Lakes	54	27.78	1.17
+22	Parks & Recreation	121	6.61	0.53
+5	Fire Safety	10	0.00	0.20
+172	Public Transport - KSRTC	4	0.00	0.00
+454	Public Toilets	61	4.92	0.21
+478	Pension	1	0.00	0.00
+543	Covid 19	11	27.27	0.36
+497	EMP Grievance Redressal	1	0.00	0.00
+489	Ration Card	1	0.00	0.00
+564	PWD	5	0.00	0.00
+565	Solid Waste Management	5	0.00	0.00
+562	Fire Pollution	1	0.00	1.00
+205	Sanitation	39	7.69	0.38
+203	Water Supply	21	14.29	0.29
+209	Safety and Crime	11	0.00	0.09
+641	Proibition & Sale of Tobacco products, Plastic carry bags	1	0.00	0.00
+202	Mobility - Roads, Public transport	7	0.00	0.00
+207	Electricity & Power	8	12.50	0.13
+271	Public transport (BMTC and Metro)	7	0.00	0.00
+273	Power supply	5	20.00	0.20
+464	Playgrounds	7	0.00	0.43
+708	Yellow Spot	961	2.60	0.10
+640	Parks & Garden	1	0.00	0.00
+637	Waste Management	1	0.00	0.00
+270	Roads and Footpaths	113	0.00	0.11

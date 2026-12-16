@@ -1,0 +1,199 @@
+ward_id	ward_title	open_backlog_count	avg_backlog_age_days
+27	Banasavadi	109	616
+176	BTM Layout	112	753
+83	Kadugodi	91	730
+42	Lakshmi Devi Nagar	13	671
+182	Padmanabha Nagar	46	720
+56	A Narayanapura	61	697
+68	Mahalakshimpuram	11	527
+26	Ramamurthy Nagar	130	659
+6	Thanisandra	183	751
+111	Shantala Nagar	113	745
+5	Jakkuru	79	631
+153	Jayanagar	22	661
+160	Rajarajeshwari Nagar	123	590
+112	Domlur	52	536
+197	Vasanthapura	91	681
+192	Begur	289	639
+4	Yelahanka Satellite Town	22	653
+199	Other	375	619
+150	Bellanduru	332	679
+23	Nagavara	18	759
+54	Hoodi	140	702
+101	Kamakshipalya	7	626
+149	Varthur	173	695
+172	Madivala	28	820
+151	Koramangala	103	657
+193	Arekere	116	587
+178	Sarakki	43	546
+168	Pattabhiram Nagar	43	630
+85	Dodda Nekkundi	185	630
+66	Subramanya Nagar	16	505
+11	Kuvempu Nagar	40	614
+194	Gottigere	76	615
+22	Vishwanath Nagenahalli	38	727
+186	Jaraganahalli	24	684
+110	Sampangiram Nagar	136	608
+185	Yelchenahalli	44	563
+93	Vasanth Nagar	130	848
+12	Shettihalli	51	544
+74	Shakthi Ganapathi Nagar	4	889
+73	Kottigepalya	52	577
+103	Kaveripura	14	571
+7	Byatarayanapura	112	620
+109	Chickpet	46	611
+104	Govindaraja Nagar	26	647
+32	Kaval Bairasandra	58	716
+58	New Tippasandra	64	592
+184	Uttarahalli	128	605
+191	Singasandra	156	657
+98	Prakash Nagar	17	715
+129	Jnana Bharathi	79	627
+130	Ullalu	68	634
+86	Marathahalli	57	688
+115	Vannarpet	15	547
+24	HBR Layout	109	609
+183	Chikallasandra	45	667
+79	Sarvagna Nagar	26	623
+148	Ejipura	49	683
+99	Rajaji Nagar	16	630
+25	Horamavu	299	660
+80	Hoysala Nagar	110	612
+174	HSR Layout	149	705
+162	Girinagar	55	524
+44	Marappana Palya	10	719
+142	Sunkenahalli	33	575
+121	Binnipet	12	708
+95	Subhash Nagar	24	846
+114	Agaram	47	721
+81	Vijnana Nagar	93	704
+113	Konena Agrahara	66	663
+154	Basavanagudi	32	527
+14	Bagalakunte	27	573
+60	Sagayarapuram	40	638
+18	Radhakrishna Temple	39	711
+84	Hagadur	138	695
+19	Sanjay Nagar	27	650
+78	Pulikeshinagar	40	761
+59	Maruthi Seva Nagar	40	537
+69	Laggere	14	652
+94	Gandhi Nagar	41	578
+124	Hosahalli	13	541
+188	Bilekahalli	128	619
+89	Jogupalya	37	666
+163	Katriguppe	23	660
+96	Okalipuram	11	368
+177	JP Nagar	55	649
+155	Hanumantha Nagar	16	627
+175	Bommanahalli	33	458
+195	Konankunte	60	579
+190	Mangamannapalya	59	603
+173	Jakkasandra	39	739
+53	Basavanapura	77	698
+119	Dharmaraya Swamy Temple	33	528
+70	Rajagopalanagar	8	657
+128	Nagarabhavi	15	440
+9	Vidyaranyapura	74	527
+159	Kengeri	19	439
+49	Lingarajapura	19	533
+125	Marenahalli	20	596
+51	Vijnanapura	33	611
+187	Puttenahalli	73	635
+196	Anjanapura	55	665
+63	Jayamahal	29	652
+146	Lakkasandra	11	723
+75	Shankar Matt	10	726
+76	Gayathri Nagar	21	662
+120	Cottonpete	25	492
+137	Rayapuram	4	881
+170	Jayanagar East	25	566
+82	Garudachar Palya	53	623
+55	Devasandra	19	852
+117	Shanthi Nagar	30	790
+88	Jeevanbhima Nagar	48	684
+156	Srinagar	21	657
+28	Kammanahalli	23	476
+52	K R Puram	40	658
+87	HAL Airport	28	746
+35	Aramane Nagara	28	771
+29	Kacharkanahalli	34	705
+36	Mattikere	6	351
+152	Suddagunte Palya	19	694
+3	Atturu	70	594
+145	Hombegowda Nagar	31	683
+164	Vidya Peeta	21	645
+13	Mallassandra	9	680
+65	Kadu Malleshwara	46	587
+198	Hemmigepura	91	591
+46	Jayachamarajendra Nagar	18	583
+123	Vijayanagar	23	361
+105	Agrahara Dasarahalli	10	500
+17	J P Park	27	508
+133	Hampi Nagar	16	660
+38	HMT	32	432
+91	Bharathi Nagar	26	682
+139	K R Market	8	669
+181	Kumaraswamy Layout	36	568
+179	Shakambari Nagar	42	622
+67	Nagapura	26	518
+57	C V Raman Nagar	89	643
+41	Peenya Industrial Area	12	579
+61	S K Garden	17	666
+90	Ulsoor	50	715
+143	Vishveshwarapura	26	552
+45	Malleswaram	34	589
+72	Herohalli	23	557
+165	Ganesh Mandir	21	611
+20	Ganga Nagar	19	542
+10	Dodda Bommasandra	28	353
+48	Muneshwara Nagar	11	686
+118	Sudham Nagara	19	621
+157	Gali Anjaneya Temple	16	605
+108	Sriramamandira	20	659
+100	Basaveshwara Nagar	30	387
+33	Manorayanapalya	36	705
+34	Gangenahalli	14	724
+40	Dodda Bidarakallu	40	562
+8	Kodigehalli	65	606
+147	Adugodi	10	642
+107	Shivanagar	13	633
+189	Hongasandra	33	615
+50	Benniganahalli	27	508
+31	Kushal Nagar	13	511
+21	Hebbal	20	642
+39	Chokkasandra	6	557
+77	Dattatreya Temple	24	521
+126	Maruthi Mandira	6	570
+161	Hosakerehalli	19	628
+167	Yediyur	29	577
+169	Byrasandra	27	627
+16	Jalahalli	30	435
+132	Attiguppe	9	491
+158	Deepanjali Nagar	10	544
+144	Siddapura	5	747
+47	Devara Jeevanahalli	14	448
+166	Karisandra	20	548
+141	Azad Nagar	9	484
+106	Dr Raj Kumar	22	514
+62	Ramaswamy Palya	14	641
+71	Heggenahali	5	519
+116	Neelasandra	10	568
+92	Shivaji Nagar	7	652
+180	Banashankari Temple	7	450
+2	Chowdeshwari	9	650
+140	Chamrajapet	9	604
+135	Padarayanapura	1	887
+136	Jagajivanaramnagar	7	330
+64	Rajamahal Guttahalli	14	480
+102	Vrushabhavathi Nagar	10	581
+131	Nayandahalli	11	361
+1	Kempegowda	16	544
+37	Yeshwanthpura	4	406
+97	Dayananda Nagar	7	521
+171	Gurappanpalya	5	356
+15	T Dasarahalli	7	517
+43	Nandini Layout	7	506
+122	Kempapura Agrahara	3	596
+127	Mudalapalya	4	398
+134	Bapuji Nagar	4	353
+30	Kadugondanahalli	2	252
