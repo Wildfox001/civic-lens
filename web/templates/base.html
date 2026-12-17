@@ -1,6 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}CIVIC LENS{% endblock %}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="{{ url_for('static',filename='css/style.css') }}" rel="stylesheet"></head>
-<body><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">C</span><span>CIVIC <b>LENS</b><small>PUBLIC SERVICE INTELLIGENCE</small></span></a><div class="nav-caption">WORKSPACE</div><a class="side-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a><a class="side-link {% if request.endpoint in ['complaints','add_complaint','edit_complaint'] %}active{% endif %}" href="{{ url_for('complaints') }}"><span>◷</span> Complaints <span class="nav-arrow">›</span></a><div class="sidebar-bottom"><div class="city-badge"><span class="live-dot"></span><div><b>Bengaluru, India</b><small>BBMP service area</small></div></div><div class="profile"><div class="avatar">CL</div><div><b>Civic Lens</b><small>Operations team</small></div><span class="profile-menu">•••</span></div></div></aside>
-<main class="main-content"><header class="topbar"><div class="crumb">Workspace <span>/</span> {% block crumb %}Overview{% endblock %}</div><div class="top-actions"><span class="date-chip">◷ &nbsp; Live analytics</span><span class="top-avatar">CL</span></div></header><section class="page-wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}{% endwith %}{% block content %}{% endblock %}</section></main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>{% block scripts %}{% endblock %}</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Nagaralytix{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{{ url_for('static',filename='css/style.css') }}?v=cyber-1" rel="stylesheet">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark"><i>NA</i><b></b></span><span class="brand-copy">NAGARA<span>LYTIX</span><small>CIVIC SIGNAL INTELLIGENCE</small></span></a>
+  <div class="sidebar-node"><span class="node-pulse"></span><span>NODE BLR-01</span><span class="node-state">ONLINE</span></div>
+  <div class="nav-caption">COMMAND DECK</div>
+  <a class="side-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌘</span><span>Overview</span><span class="nav-key">01</span></a>
+  <a class="side-link {% if request.endpoint in ['complaints','add_complaint','edit_complaint'] %}active{% endif %}" href="{{ url_for('complaints') }}"><span class="nav-icon">◈</span><span>Complaint register</span><span class="nav-key">02</span></a>
+  <div class="sidebar-divider"></div><div class="nav-caption">INTELLIGENCE FEED</div>
+  <div class="feed-line"><span class="feed-dot purple-dot"></span><span>Ward telemetry</span><small>LIVE</small></div>
+  <div class="feed-line"><span class="feed-dot cyan-dot"></span><span>Agency response</span><small>SYNC</small></div>
+  <div class="feed-line"><span class="feed-dot pink-dot"></span><span>Incident stream</span><small>ON</small></div>
+  <div class="sidebar-bottom"><div class="city-card"><div class="city-glyph">BLR</div><div><b>Bengaluru, India</b><small>BBMP service area</small></div><span class="signal-bars"><i></i><i></i><i></i></span></div>
+  <div class="profile"><div class="avatar">NA</div><div><b>Nagaralytix</b><small>Operations desk</small></div><span class="profile-mark">●</span></div></div>
+</aside>
+<main class="main-content"><header class="topbar"><div class="crumb"><span class="crumb-root">NAGARALYTIX</span><span class="crumb-slash">/</span>{% block crumb %}Overview{% endblock %}</div><div class="top-actions"><span class="top-live"><i></i> LIVE SYSTEM</span><span class="top-clock" id="global-clock">--:--:--</span><span class="top-avatar">NA</span></div></header>
+<section class="page-wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}{% endwith %}{% block content %}{% endblock %}</section></main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script>const clock=document.getElementById('global-clock');if(clock){const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-GB',{hour12:false});tick();setInterval(tick,1000)}</script>{% block scripts %}{% endblock %}
+</body></html>

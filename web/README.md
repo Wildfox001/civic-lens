@@ -1,4 +1,6 @@
-# CIVIC LENS
+# Nagaralytix
+
+**Bengaluru Civic Complaint Intelligence**
 
 This Flask app extends the Bengaluru Civic Complaints Analytics repository and reads its existing `bengaluru_civic_complaints_demo` database. It does not recreate or alter tables.
 
@@ -24,7 +26,7 @@ Open <http://127.0.0.1:5001>. Keep the terminal open while using the app. `/heal
 
 ## Complaint intake
 
-On the dashboard, enter the complaint title and description. CIVIC LENS predicts category and subcategory from the report text, assigns the most common agency for that category, and sets the initial status to `Submitted`. The category and status are not selectable on the create form. Ward is required; location and address are optional. If GPS coordinates are omitted, the existing schema's required coordinate fields use the central Bengaluru map point.
+On the dashboard, enter the complaint title and description. Nagaralytix predicts category and subcategory from the report text, assigns the most common agency for that category, and sets the initial status to `Submitted`. The category and status are not selectable on the create form. Ward is required; location and address are optional. If GPS coordinates are omitted, the existing schema's required coordinate fields use the central Bengaluru map point.
 
 The dashboard includes searchable and filterable complaint management with pagination and edit/delete actions. Existing reports retain editable category and status fields.
 

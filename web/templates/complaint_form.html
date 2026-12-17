@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ page_title }} · CIVIC LENS{% endblock %}
+{% block title %}{{ page_title }} · Nagaralytix{% endblock %}
 {% block crumb %}<a href="{{ url_for('dashboard') }}">Overview</a> <span>/</span> {{ page_title }}{% endblock %}
 {% block content %}
 <div class="page-heading"><div><div class="eyebrow">SERVICE REQUESTS</div><h1>{{ page_title }}</h1><p>{% if complaint %}Update the complaint details and service status.{% else %}Describe the issue. Category and Submitted status are assigned automatically.{% endif %}</p></div></div>

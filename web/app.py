@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import csv
+import io
 import os
 import re
 from contextlib import contextmanager
 from datetime import datetime
 
 import mysql.connector
-from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
+from flask import Flask, Response, flash, jsonify, redirect, render_template, request, url_for
 from mysql.connector import Error
 
 for env_line in open(os.path.join(os.path.dirname(__file__), ".env"), encoding="utf-8") if os.path.exists(os.path.join(os.path.dirname(__file__), ".env")) else []:
@@ -175,11 +177,16 @@ def dashboard():
         with db_cursor() as (_, cur):
             cur.execute("SELECT ward_id, ward_title FROM Wards ORDER BY ward_title")
             wards = cur.fetchall()
+            cur.execute("SELECT category_id, category_title FROM Categories ORDER BY category_title")
+            categories = cur.fetchall()
+            cur.execute("SELECT civic_agency_id, civic_agency_title FROM CivicAgencies ORDER BY civic_agency_title")
+            agencies = cur.fetchall()
             cur.execute("SELECT status_id, status_title FROM ComplaintStatuses ORDER BY status_id")
             statuses = cur.fetchall()
     except Error:
-        wards, statuses = [], []
-    return render_template("dashboard.html", wards=wards, statuses=statuses)
+        wards, categories, agencies, statuses = [], [], [], []
+    return render_template("dashboard.html", wards=wards, categories=categories,
+                           agencies=agencies, statuses=statuses)
 
 
 @app.get("/api/classify")
@@ -194,118 +201,190 @@ def classify_preview():
         return jsonify({"error": str(exc)}), 503
 
 
-@app.get("/api/complaints")
-def complaint_data():
-    search = request.args.get("q", "").strip()
-    ward_id = request.args.get("ward", "").strip()
-    status_id = request.args.get("status", "").strip()
-    try:
-        page = max(1, int(request.args.get("page", "1")))
-        if ward_id:
-            ward_id = int(ward_id)
-        if status_id:
-            status_id = int(status_id)
-    except ValueError:
-        return jsonify({"error": "Invalid filter value."}), 400
-    page_size = 25
+def complaint_filter_parts(args):
     clauses, params = [], []
+    search = args.get("q", "").strip()
     if search:
         clauses.append("(c.title LIKE %s OR c.description LIKE %s OR CAST(c.complaint_id AS CHAR) LIKE %s)")
         params.extend([f"%{search}%"] * 3)
-    if ward_id:
-        clauses.append("c.ward_id=%s")
-        params.append(ward_id)
-    if status_id:
-        clauses.append("c.status_id=%s")
-        params.append(status_id)
-    where = " WHERE " + " AND ".join(clauses) if clauses else ""
+    for name, column in (("ward", "c.ward_id"), ("status", "c.status_id"),
+                         ("category", "sc.category_id"), ("agency", "c.civic_agency_id")):
+        value = args.get(name, "").strip()
+        if value:
+            try:
+                value = int(value)
+                if value <= 0:
+                    raise ValueError
+            except ValueError:
+                raise ValueError(f"Invalid {name} filter.")
+            clauses.append(f"{column}=%s")
+            params.append(value)
+    date_from = args.get("from", "").strip()
+    date_to = args.get("to", "").strip()
+    try:
+        if date_from:
+            datetime.strptime(date_from, "%Y-%m-%d")
+            clauses.append("DATE(c.created_at)>=%s")
+            params.append(date_from)
+        if date_to:
+            datetime.strptime(date_to, "%Y-%m-%d")
+            clauses.append("DATE(c.created_at)<=%s")
+            params.append(date_to)
+    except ValueError:
+        raise ValueError("Use valid dates in YYYY-MM-DD format.")
+    if date_from and date_to and date_from > date_to:
+        raise ValueError("The start date must be on or before the end date.")
+    sort = args.get("sort", "newest")
+    ordering = {
+        "newest": "c.created_at DESC,c.complaint_id DESC",
+        "oldest": "c.created_at ASC,c.complaint_id ASC",
+        "title": "c.title ASC,c.complaint_id DESC",
+        "ward": "w.ward_title ASC,c.created_at DESC",
+        "status": "st.status_title ASC,c.created_at DESC",
+    }
+    if sort not in ordering:
+        raise ValueError("Invalid sort order.")
+    return (" WHERE " + " AND ".join(clauses) if clauses else ""), params, ordering[sort]
+
+
+COMPLAINTS_FROM = """ FROM Complaints c
+    JOIN Wards w ON w.ward_id=c.ward_id
+    JOIN SubCategories sc ON sc.sub_category_id=c.sub_category_id
+    JOIN Categories cat ON cat.category_id=sc.category_id
+    JOIN CivicAgencies a ON a.civic_agency_id=c.civic_agency_id
+    JOIN ComplaintStatuses st ON st.status_id=c.status_id"""
+
+
+@app.get("/api/complaints")
+def complaint_data():
+    try:
+        page = max(1, int(request.args.get("page", "1")))
+        where, params, order_by = complaint_filter_parts(request.args)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    page_size = 25
     try:
         with db_cursor() as (_, cur):
-            cur.execute("SELECT COUNT(*) total FROM Complaints c" + where, params)
-            total = cur.fetchone()["total"]
-            cur.execute("""SELECT c.complaint_id,c.created_at,c.title,w.ward_title,cat.category_title,
-                a.civic_agency_title,st.status_title FROM Complaints c
-                JOIN Wards w ON w.ward_id=c.ward_id
-                JOIN SubCategories sc ON sc.sub_category_id=c.sub_category_id
-                JOIN Categories cat ON cat.category_id=sc.category_id
-                JOIN CivicAgencies a ON a.civic_agency_id=c.civic_agency_id
-                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + where +
-                " ORDER BY c.created_at DESC,c.complaint_id DESC LIMIT %s OFFSET %s",
+            cur.execute("""SELECT COUNT(*) total,
+                COALESCE(SUM(st.status_title='Resolved'),0) resolved,
+                COALESCE(SUM(st.status_title NOT IN ('Resolved','Closed','Rejected')),0) active""" +
+                COMPLAINTS_FROM + where, params)
+            totals = cur.fetchone()
+            cur.execute("""SELECT c.complaint_id,c.created_at,c.title,c.description,c.location,
+                DATEDIFF(CURDATE(),DATE(c.created_at)) age_days,w.ward_title,cat.category_id,
+                cat.category_title,a.civic_agency_id,a.civic_agency_title,st.status_id,st.status_title""" +
+                COMPLAINTS_FROM + where + " ORDER BY " + order_by + " LIMIT %s OFFSET %s",
                 params + [page_size, (page - 1) * page_size])
-            return jsonify({"rows": cur.fetchall(), "total": total, "page": page,
-                            "pages": max(1, (total + page_size - 1) // page_size)})
+            rows = cur.fetchall()
+            total = totals["total"]
+            return jsonify({"rows": rows, "total": total, "resolved": totals["resolved"],
+                            "active": totals["active"], "page": page,
+                            "pages": max(1, (total + page_size - 1) // page_size), "page_size": page_size})
+    except Error as exc:
+        return jsonify({"error": "Database unavailable. Check MySQL and your .env settings.", "detail": str(exc)}), 503
+
+
+@app.get("/complaints/export.csv")
+def export_complaints():
+    try:
+        where, params, order_by = complaint_filter_parts(request.args)
+        with db_cursor() as (_, cur):
+            cur.execute("""SELECT c.complaint_id,c.created_at,c.title,c.description,w.ward_title,
+                cat.category_title,a.civic_agency_title,st.status_title""" + COMPLAINTS_FROM + where +
+                " ORDER BY " + order_by, params)
+            rows = cur.fetchall()
+        stream = io.StringIO(newline="")
+        writer = csv.writer(stream)
+        writer.writerow(["Complaint ID", "Reported at", "Title", "Description", "Ward", "Category", "Agency", "Status"])
+        for row in rows:
+            writer.writerow([row["complaint_id"], row["created_at"], row["title"], row["description"],
+                             row["ward_title"], row["category_title"], row["civic_agency_title"], row["status_title"]])
+        return Response("\ufeff" + stream.getvalue(), mimetype="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": "attachment; filename=civic-lens-complaints.csv"})
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
     except Error as exc:
         return jsonify({"error": "Database unavailable. Check MySQL and your .env settings.", "detail": str(exc)}), 503
 
 
 @app.get("/api/dashboard")
 def dashboard_data():
+    window = request.args.get("window", "all")
+    ranges = {"30d": 30, "90d": 90, "365d": 365}
+    if window not in ("all", *ranges):
+        return jsonify({"error": "Invalid dashboard date range."}), 400
+    days = ranges.get(window)
+    scoped = " WHERE c.created_at >= DATE_SUB(CURDATE(), INTERVAL %s DAY)" if days else ""
+    scoped_params = [days] if days else []
     try:
         with db_cursor() as (_, cur):
             cur.execute("""SELECT COUNT(*) total,
                 COALESCE(SUM(st.status_title = 'Resolved'), 0) resolved,
                 COALESCE(SUM(st.status_title IN ('Submitted','In Progress','Pending')), 0) pending
-                FROM Complaints c JOIN ComplaintStatuses st ON st.status_id=c.status_id""")
+                FROM Complaints c JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + scoped, scoped_params)
             kpi = cur.fetchone()
             kpi["resolution_rate"] = round(100 * kpi["resolved"] / kpi["total"], 1) if kpi["total"] else 0
-            cur.execute("""SELECT w.ward_title label, COUNT(*) value FROM Complaints c
-                JOIN Wards w ON w.ward_id=c.ward_id GROUP BY w.ward_id,w.ward_title ORDER BY value DESC LIMIT 12""")
+            cur.execute("""SELECT COUNT(*) backlog_30 FROM Complaints c
+                JOIN ComplaintStatuses st ON st.status_id=c.status_id
+                WHERE st.status_title NOT IN ('Resolved','Closed','Rejected')
+                AND c.created_at < DATE_SUB(CURDATE(), INTERVAL 30 DAY)""")
+            kpi["backlog_30"] = cur.fetchone()["backlog_30"]
+            cur.execute("SELECT COUNT(DISTINCT c.ward_id) covered_wards FROM Complaints c" + scoped, scoped_params)
+            kpi["covered_wards"] = cur.fetchone()["covered_wards"]
+            cur.execute("""SELECT w.ward_id id,w.ward_title label, COUNT(*) value,
+                COALESCE(SUM(st.status_title='Resolved'),0) resolved,
+                ROUND(100*COALESCE(SUM(st.status_title='Resolved'),0)/COUNT(*),1) rate
+                FROM Complaints c JOIN Wards w ON w.ward_id=c.ward_id
+                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + scoped +
+                " GROUP BY w.ward_id,w.ward_title ORDER BY value DESC LIMIT 12", scoped_params)
             wards = cur.fetchall()
-            cur.execute("""SELECT cat.category_title label, COUNT(*) value FROM Complaints c
+            cur.execute("""SELECT cat.category_id id,cat.category_title label, COUNT(*) value FROM Complaints c
                 JOIN SubCategories sc ON sc.sub_category_id=c.sub_category_id
-                JOIN Categories cat ON cat.category_id=sc.category_id GROUP BY cat.category_id,cat.category_title ORDER BY value DESC""")
+                JOIN Categories cat ON cat.category_id=sc.category_id""" + scoped +
+                " GROUP BY cat.category_id,cat.category_title ORDER BY value DESC", scoped_params)
             categories = cur.fetchall()
             cur.execute("""SELECT a.civic_agency_title label, COUNT(*) total,
                 COALESCE(SUM(st.status_title='Resolved'),0) resolved,
                 ROUND(100*COALESCE(SUM(st.status_title='Resolved'),0)/COUNT(*),1) rate
                 FROM Complaints c JOIN CivicAgencies a ON a.civic_agency_id=c.civic_agency_id
-                JOIN ComplaintStatuses st ON st.status_id=c.status_id
-                GROUP BY a.civic_agency_id,a.civic_agency_title ORDER BY total DESC""")
+                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + scoped +
+                " GROUP BY a.civic_agency_id,a.civic_agency_title ORDER BY total DESC", scoped_params)
             agencies = cur.fetchall()
-            cur.execute("""SELECT st.status_title label, COUNT(*) value FROM Complaints c
-                JOIN ComplaintStatuses st ON st.status_id=c.status_id GROUP BY st.status_id,st.status_title ORDER BY value DESC""")
+            cur.execute("""SELECT st.status_id id,st.status_title label, COUNT(*) value FROM Complaints c
+                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + scoped +
+                " GROUP BY st.status_id,st.status_title ORDER BY value DESC", scoped_params)
             statuses = cur.fetchall()
-            cur.execute("""SELECT DATE_FORMAT(created_at,'%Y-%m') month, COUNT(*) value
-                FROM Complaints GROUP BY DATE_FORMAT(created_at,'%Y-%m') ORDER BY month""")
+            cur.execute("""SELECT DATE_FORMAT(c.created_at,'%Y-%m') month, COUNT(*) value
+                FROM Complaints c""" + scoped + " GROUP BY DATE_FORMAT(c.created_at,'%Y-%m') ORDER BY month", scoped_params)
             monthly = cur.fetchall()
             cur.execute("""SELECT c.complaint_id,c.created_at,c.title,w.ward_title,cat.category_title,
                 a.civic_agency_title,st.status_title FROM Complaints c
                 JOIN Wards w ON w.ward_id=c.ward_id JOIN SubCategories sc ON sc.sub_category_id=c.sub_category_id
                 JOIN Categories cat ON cat.category_id=sc.category_id
                 JOIN CivicAgencies a ON a.civic_agency_id=c.civic_agency_id
-                JOIN ComplaintStatuses st ON st.status_id=c.status_id ORDER BY c.created_at DESC,c.complaint_id DESC LIMIT 6""")
+                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + scoped +
+                " ORDER BY c.created_at DESC,c.complaint_id DESC LIMIT 6", scoped_params)
             recent = cur.fetchall()
-        return jsonify({"kpi": kpi, "wards": wards, "categories": categories,
-                        "agencies": agencies, "statuses": statuses, "monthly": monthly, "recent": recent})
+            cur.execute("""SELECT c.complaint_id,c.created_at,c.title,w.ward_title,st.status_title,
+                DATEDIFF(CURDATE(),DATE(c.created_at)) age_days FROM Complaints c
+                JOIN Wards w ON w.ward_id=c.ward_id JOIN ComplaintStatuses st ON st.status_id=c.status_id
+                WHERE st.status_title NOT IN ('Resolved','Closed','Rejected')
+                ORDER BY c.created_at ASC,c.complaint_id ASC LIMIT 6""")
+            aging = cur.fetchall()
+        return jsonify({"window": window, "kpi": kpi, "wards": wards, "categories": categories,
+                        "agencies": agencies, "statuses": statuses, "monthly": monthly,
+                        "recent": recent, "aging": aging})
     except Error as exc:
         return jsonify({"error": "Database unavailable. Check MySQL and your .env settings.", "detail": str(exc)}), 503
 
 
 @app.get("/complaints")
 def complaints():
-    search = request.args.get("q", "").strip()
-    status_id = request.args.get("status", "").strip()
-    ward_id = request.args.get("ward", "").strip()
-    clauses, params = [], []
-    if search:
-        clauses.append("(c.title LIKE %s OR c.description LIKE %s OR CAST(c.complaint_id AS CHAR) LIKE %s)")
-        params.extend([f"%{search}%"] * 3)
-    if status_id:
-        clauses.append("c.status_id = %s"); params.append(status_id)
-    if ward_id:
-        clauses.append("c.ward_id = %s"); params.append(ward_id)
-    where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
     try:
-        with db_cursor() as (_, cur):
-            cur.execute("""SELECT c.complaint_id,c.created_at,c.title,c.description,w.ward_title,
-                cat.category_title,a.civic_agency_title,st.status_title FROM Complaints c
-                JOIN Wards w ON w.ward_id=c.ward_id JOIN SubCategories sc ON sc.sub_category_id=c.sub_category_id
-                JOIN Categories cat ON cat.category_id=sc.category_id JOIN CivicAgencies a ON a.civic_agency_id=c.civic_agency_id
-                JOIN ComplaintStatuses st ON st.status_id=c.status_id""" + where + " ORDER BY c.created_at DESC,c.complaint_id DESC", params)
-            rows = cur.fetchall()
-            wards, _, _, _, statuses = lookup_data()
-        return render_template("complaints.html", complaints=rows, wards=wards, statuses=statuses,
-                               q=search, selected_status=status_id, selected_ward=ward_id)
+        wards, categories, _, agencies, statuses = lookup_data()
+        return render_template("complaints.html", wards=wards, categories=categories,
+            agencies=agencies, statuses=statuses, q=request.args.get("q", ""),
+            selected_status=request.args.get("status", ""), selected_ward=request.args.get("ward", ""))
     except Error as exc:
         return render_template("error.html", message=str(exc)), 503
 

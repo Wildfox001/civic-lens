@@ -1,4 +1,6 @@
-# Bengaluru Civic Complaints Analytics
+# Nagaralytix
+
+**Bengaluru Civic Complaints Analytics & Intelligence**
 
 An end-to-end data analytics project on 16,038 real civic complaints filed
 in Bengaluru (Jan 2019 – Jul 2022): raw-data profiling → Python cleaning →
