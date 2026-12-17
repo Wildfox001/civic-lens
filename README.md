@@ -86,7 +86,7 @@ Pigs" under two different IDs) were also merged to a canonical ID — see the
 Run in order:
 ```bash
 pip install -r requirements.txt
-cd Bengaluru-Civic-Complaints-Analytics
+cd nagaralytix
 python3 python/01_data_profiling.py
 python3 python/02_data_cleaning.py
 python3 python/03_build_dimension_tables.py
@@ -160,8 +160,8 @@ Design mockups (built from the actual query results, not invented data) are in `
 ## Installation
 
 ```bash
-git clone <this-repo>
-cd Bengaluru-Civic-Complaints-Analytics
+git clone https://github.com/Wildfox001/nagaralytix.git
+cd nagaralytix
 pip install -r requirements.txt
 python3 python/01_data_profiling.py
 python3 python/02_data_cleaning.py
@@ -172,7 +172,7 @@ python3 python/03_build_dimension_tables.py
 ## Project Structure
 
 ```
-Bengaluru-Civic-Complaints-Analytics/
+nagaralytix/
 ├── data/
 │   ├── raw/                          # original CSV
 │   └── cleaned/                      # cleaned + dimension/fact CSVs
